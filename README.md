@@ -1,4 +1,4 @@
-# handoff-prompt
+# handoff-prompt skill
 
 A compact **session handoff prompt** for coding agents. Primarily packaged as a [Claude Code](https://claude.com/claude-code) skill, but the instructions inside `SKILL.md` are model- and platform-agnostic — see [Using with other agents](#using-with-other-agents).
 
