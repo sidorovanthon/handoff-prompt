@@ -1,6 +1,6 @@
 # handoff-prompt
 
-A [Claude Code](https://claude.com/claude-code) skill that generates a compact, copy-pasteable **handoff prompt** so you can continue work in a fresh session without bloating the context window.
+A compact **session handoff prompt** for coding agents. Primarily packaged as a [Claude Code](https://claude.com/claude-code) skill, but the instructions inside `SKILL.md` are model- and platform-agnostic — see [Using with other agents](#using-with-other-agents).
 
 When your current session is getting long, run `/handoff-prompt`. The skill introspects the session and emits a single fenced block covering:
 
@@ -65,6 +65,39 @@ cd ~/.claude/skills/handoff-prompt && git pull
 ```bash
 rm -rf ~/.claude/skills/handoff-prompt
 ```
+
+## Using with other agents
+
+The core is a set of instructions for an LLM coding agent — the Claude Code packaging (YAML frontmatter + `~/.claude/skills/` path + `/handoff-prompt` slash command) is just one way to deliver them. Any capable coding agent that accepts custom instructions, project rules, or a system prompt can produce the same handoff block.
+
+### Cursor
+
+Save the body of `SKILL.md` as a project rule:
+
+```bash
+curl -o .cursorrules https://raw.githubusercontent.com/sidorovanthon/handoff-prompt/main/SKILL.md
+```
+
+Then ask Cursor: *"Generate a handoff prompt following the handoff-prompt rules."*
+
+### Aider
+
+Load it as read-only context:
+
+```bash
+curl -o handoff-prompt.md https://raw.githubusercontent.com/sidorovanthon/handoff-prompt/main/SKILL.md
+aider --read handoff-prompt.md
+```
+
+Then ask: *"Generate a handoff prompt."*
+
+### Copilot CLI / Gemini CLI
+
+Both honor the Anthropic skill format. Place the file at the platform's skills location (check each platform's docs for the exact path) and invoke by name.
+
+### Codex CLI, Continue, or any other agent
+
+Paste the body of `SKILL.md` into the agent's custom instructions, system prompt, or a project `AGENTS.md` / conventions file, then ask: *"Give me a handoff prompt."*
 
 ## License
 
